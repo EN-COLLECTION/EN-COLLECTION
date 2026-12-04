@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EN Collection | Jewellery & Cosmetics</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { font-family: 'Jost', Arial; margin: 0; background: #fdfaf6; color: #222; }
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+.top-strip { background: #7a2e2e; color: #fff; text-align: center; padding: 8px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+header { background: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 10px rgba(0,0,0,0.06); }
+.header-bar { max-width: 1300px; margin: auto; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; }
+.header-left, .header-right { display: flex; align-items: center; gap: 18px; flex: 1; }
+.header-right { justify-content: flex-end; }
+.header-center { flex: 1; text-align: center; display: flex; justify-content: center; }
+.icon-btn { background: none; border: none; font-size: 22px; cursor: pointer; padding: 5px; width: auto !important; margin: 0 !important; color: #333; line-height: 1; position: relative; }
+.icon-btn:hover { background: none !important; color: #c9a227 !important; }
+.user-name { font-size: 11px; display: block; color: #c9a227; font-weight: 600; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cart-icon-wrap { position: relative; }
+.cart-badge { position: absolute; top: -5px; right: -8px; background: #111; color: #fff; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Jost'; }
+.logo { width: 90%; max-width: 200px; height: auto; border: none !important; outline: none !important; box-shadow: none !important; background: transparent; display: block; margin: 0 auto; }
+.search-bar-hidden { display: none; max-width: 1300px; margin: auto; padding: 0 18px 12px; }
+.search-bar-hidden.show { display: flex; }
+.search-box { flex: 1; display: flex; background: #f5f0e8; border: 1px solid #e8dcc3; border-radius: 30px; overflow: hidden; }
+.search-box input { flex: 1; border: none; outline: none; padding: 11px 16px; font-size: 14px; background: transparent; font-family: 'Jost'; }
+.search-box button { background: #111; color: #fff; border: none; padding: 10px 20px; cursor: pointer; font-size: 13px; width: auto !important; margin: 0 !important; }
+#sideMenu { display: none; position: fixed; top: 0; left: 0; width: 280px; height: 100%; background: #fff; z-index: 1100; box-shadow: 5px 0 20px rgba(0,0,0,0.2); padding: 20px; text-align: left; }
+#sideMenu h3 { margin: 0 0 15px; letter-spacing: 3px; font-size: 18px; }
+#sideMenu a { display: block; padding: 12px 0; border-bottom: 1px solid #f0e8d5; color: #333; text-decoration: none; font-size: 15px; }
+#sideMenu a:hover { color: #c9a227; }
+#menuOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1099; }
+.close-menu { font-size: 22px; cursor: pointer; float: right; }
+#accountOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1200; }
+#accountModal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 92%; max-width: 420px; max-height: 90vh; overflow-y: auto; background: #fff; z-index: 1201; border-radius: 18px; padding: 25px; text-align: left; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+#accountModal h2 { text-align: center; margin: 0 0 5px; font-size: 24px; }
+#accountModal .sub { text-align: center; color: #888; font-size: 13px; margin: 0 0 15px; }
+.acc-tabs { display: flex; gap: 8px; margin-bottom: 15px; }
+.acc-tabs button { flex: 1; padding: 11px !important; border-radius: 30px !important; margin: 0 !important; background: #f5f0e8 !important; color: #555 !important; }
+.acc-tabs button.active { background: #111 !important; color: #e8c55a !important; }
+.acc-form input, .acc-form select { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #ddd; border-radius: 10px; font-size: 14px; font-family: 'Jost'; box-sizing: border-box; }
+.acc-form label { font-size: 13px; font-weight: 600; color: #555; }
+.acc-btn { background: #111 !important; color: #fff !important; padding: 13px !important; }
+.acc-btn-gold { background: #c9a227 !important; color: #000 !important; }
+.close-acc { float: right; font-size: 22px; cursor: pointer; }
+.profile-box { text-align: center; background: #fdfaf6; padding: 20px; border-radius: 12px; border: 1px solid #f0e8d5; }
+.profile-box .avatar { font-size: 50px; }
+.profile-box b { display: block; font-size: 18px; margin-top: 5px; }
+.profile-box span { color: #888; font-size: 13px; display: block; }
+.hero { background: linear-gradient(135deg, #111 0%, #2b2200 50%, #111 100%); color: white; padding: 45px 20px; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: "✦ ✦ ✦"; position: absolute; top: 15px; left: 0; right: 0; color: #d4af37; letter-spacing: 20px; opacity: 0.5; }
+.hero h2 { font-size: 48px; margin: 10px 0 5px; line-height: 1.1; }
+.hero h2 span { color: #e8c55a; font-style: italic; }
+.hero p { color: #ccc; font-size: 17px; max-width: 650px; margin: 12px auto 20px; font-weight: 300; line-height: 1.6; }
+.hero-btn { display: inline-block; background: #c9a227; color: #000; padding: 13px 35px; border-radius: 30px; font-weight: 600; letter-spacing: 1px; text-decoration: none; font-size: 14px; }
+.hero-btn2 { display: inline-block; border: 1px solid #c9a227; color: #e8c55a; padding: 12px 30px; border-radius: 30px; margin-left: 10px; font-size: 14px; text-decoration: none; }
+.hero-badges { margin-top: 25px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+.hero-badges div { background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,55,0.3); padding: 8px 16px; border-radius: 20px; font-size: 12px; letter-spacing: 1px; }
+.section-heading { text-align: center; margin: 40px 15px 10px; }
+.section-heading span { color: #c9a227; letter-spacing: 4px; font-size: 12px; text-transform: uppercase; }
+.section-heading h2 { font-size: 36px; margin: 8px 0 5px; color: #111; }
+.section-heading p { color: #888; margin: 0; font-weight: 300; }
+.divider { width: 80px; height: 2px; background: #c9a227; margin: 15px auto; position: relative; }
+.divider::after { content: "◆"; position: absolute; top: -9px; left: 32px; background: #fdfaf6; padding: 0 5px; color: #c9a227; font-size: 12px; }
+.filter-tabs { text-align: center; margin: 15px 0; }
+.filter-tabs button { background: white !important; color: #555 !important; border: 1px solid #e8dcc3 !important; padding: 8px 20px !important; border-radius: 25px !important; width: auto !important; margin: 4px !important; font-size: 13px !important; }
+.filter-tabs button.active { background: #111 !important; color: #e8c55a !important; border-color: #111 !important; }
+.categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 20px; max-width: 1300px; margin: auto; text-align: left; align-items: start; }
+.box { background: white; padding: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.07); border: 1px solid #f0e8d5; position: relative; transition: 0.3s; width: 100%; margin: 0; }
+.box:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+.img-wrap { position: relative; }
+.main-img { width: 100%; height: 300px; object-fit: cover; cursor: zoom-in; display: block; }
+.badge { position: absolute; top: 12px; left: 12px; background: #c9a227; color: #000; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; letter-spacing: 1px; }
+.badge.red { background: #b91c1c; color: white; }
+.badge.black { background: #111; color: #e8c55a; }
+.badge.pink { background: #e75480; color: white; }
+.wish { position: absolute; top: 10px; right: 12px; background: white; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.box-content { padding: 16px; }
+.thumbs { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+.thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+.thumbs img.active { border: 2px solid #c9a227; }
+.box h4 { margin: 12px 0 3px; text-align: center; font-size: 19px; color: #111; }
+.stars { text-align: center; color: #e8a317; font-size: 13px; letter-spacing: 2px; margin: 4px 0; }
+.box p { text-align: center; margin: 3px; color: #888; font-size: 13px; font-weight: 300; }
+.price-row { text-align: center; margin: 8px 0; }
+.price { color: #111; font-weight: 700; font-size: 20px; }
+.old-price { color: #aaa; text-decoration: line-through; font-size: 14px; margin-left: 6px; font-weight: 400; }
+.save { color: #1a7a2e; font-size: 12px; background: #e8ffe8; padding: 3px 8px; border-radius: 10px; margin-left: 6px; }
+.sizes { text-align: center; margin: 10px 0; }
+.sizes span { font-size: 12px; color: #888; letter-spacing: 1px; text-transform: uppercase; }
+.size-btn { display: inline-block; padding: 6px 12px; margin: 5px 3px 0; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; font-size: 13px; background: white; }
+.size-btn.selected { background: #111; color: #e8c55a; border: 1px solid #111; font-weight: bold; }
+.btn-row { display: flex; gap: 8px; margin-top: 12px; }
+button { border: none; padding: 12px 15px; border-radius: 30px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: 600; font-size: 13px; letter-spacing: 0.5px; }
+.add-cart { background: #111 !important; color: #fff !important; flex: 1; }
+.add-cart:hover { background: #c9a227 !important; color: #000 !important; }
+.buy-now { background: #25D366 !important; color: white !important; flex: 1; }
+.buy-now:hover { background: #128c4b !important; }
+.trust { max-width: 1300px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+.trust div { background: white; padding: 20px 10px; border-radius: 12px; border: 1px solid #f0e8d5; }
+.trust b { display: block; font-size: 14px; margin-top: 8px; }
+.trust span { font-size: 12px; color: #888; }
+footer { background: #111; color: #ccc; padding: 30px 20px 15px; margin-top: 30px; text-align: center; }
+footer p { font-size: 13px; font-weight: 300; }
+#lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 999; justify-content: center; align-items: center; flex-direction: column; }
+#lightbox img { max-width: 90%; max-height: 80%; border-radius: 12px; border: 3px solid #c9a227; }
+#lightbox span { color: white; font-size: 35px; cursor: pointer; position: absolute; top: 15px; right: 25px; font-weight: bold; }
+#lightbox p { color: white; margin-top: 12px; font-size: 15px; }
+#cartDrawer { display: none; position: fixed; top: 0; right: 0; width: 100%; max-width: 420px; height: 100%; background: white; z-index: 1000; box-shadow: -5px 0 20px rgba(0,0,0,0.3); overflow-y: auto; text-align: left; }
+#cartDrawer .cart-head { background: #111; color: #e8c55a; padding: 18px; display: flex; justify-content: space-between; align-items: center; }
+#cartDrawer .cart-head h3 { margin: 0; font-size: 20px; }
+#cartDrawer .cart-head span { font-size: 28px; cursor: pointer; color: white; }
+.cart-body { padding: 15px; }
+.cart-item { display: flex; gap: 10px; background: #fdfaf6; padding: 10px; border-radius: 10px; margin-bottom: 10px; align-items: center; border: 1px solid #f0e8d5; }
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+.cart-item-info { flex: 1; }
+.cart-item-info b { font-size: 14px; }
+.cart-item-info p { margin: 2px 0; color: #1a7a2e; font-weight: bold; font-size: 14px; }
+.cart-item-info small { color: #888; font-size: 11px; display: block; word-break: break-all; }
+.qty-btn { background: #eee !important; color: #333 !important; width: 28px !important; padding: 2px !important; margin: 0 3px !important; border-radius: 8px !important; }
+.remove-btn { background: #ff4444 !important; width: auto !important; padding: 5px 10px !important; font-size: 12px !important; margin: 0 !important; color: white !important; }
+.order-form input, .order-form textarea, .order-form select { width: 100%; padding: 11px; margin: 6px 0; border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box; font-size: 14px; font-family: 'Jost'; }
+.order-form label { font-size: 13px; font-weight: 600; color: #555; }
+.pay-note { background: #fff8e0; border: 1px dashed #c9a227; padding: 10px; border-radius: 10px; font-size: 12px; color: #666; text-align: center; margin: 8px 0; }
+.total-box { background: #fff8e0; border: 1px dashed #c9a227; padding: 12px; border-radius: 10px; text-align: center; font-size: 18px; font-weight: bold; margin: 12px 0; }
+.delivery-msg { font-size: 13px; font-weight: 400; color: #1a7a2e; margin-top: 6px; }
+#cartOverlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; }
+.empty-cart { text-align: center; color: #888; padding: 30px 0; }
+@media (max-width: 900px){ .categories{ grid-template-columns: repeat(2, 1fr) !important; } }
+@media (max-width: 700px){ .hero h2{ font-size: 32px; } .trust{ grid-template-columns: repeat(2, 1fr); } .logo{ max-width: 160px; } }
+@media (max-width: 500px){ .categories{ grid-template-columns: 1fr !important; } .btn-row{ flex-direction: column; } }
+</style>
+</head>
+<body>
+
+<div class="top-strip">✦ FREE DELIVERY ON ORDERS ABOVE Rs. 2750 &nbsp; | &nbsp; Karachi: COD &nbsp; | &nbsp; Other Cities: Advance Payment ✦</div>
+
+<header>
+  <div class="header-bar">
+    <div class="header-left">
+      <button class="icon-btn" onclick="openMenu()">☰</button>
+      <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+    </div>
+    <div class="header-center">
+      <img src="logo.png" class="logo" onerror="this.src='https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400'">
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" onclick="openAccount()">👤<span class="user-name" id="headerUserName">Account</span></button>
+      <button class="icon-btn" onclick="openCart()">
+        <span class="cart-icon-wrap">🛍️<span class="cart-badge" id="cartCount">0</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar-hidden" id="searchBar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search for Rings, Watches, Hair Clips, Lipstick..." onkeyup="searchProduct()">
+      <button onclick="searchProduct()">SEARCH</button>
+    </div>
+  </div>
+</header>
+
+<div id="menuOverlay" onclick="closeMenu()"></div>
+<div id="sideMenu">
+  <span class="close-menu" onclick="closeMenu()">✖</span>
+  <h3>EN COLLECTION</h3>
+  <a href="#shop" onclick="closeMenu(); filterCat('all', document.querySelector('.filter-tabs button'))">🏠 Home / All Products</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('earrings', document.querySelectorAll('.filter-tabs button')[1])">✨ Earrings</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('ring', document.querySelectorAll('.filter-tabs button')[2])">💍 Rings</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('necklace', document.querySelectorAll('.filter-tabs button')[3])">📿 Necklace Sets</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('bangle', document.querySelectorAll('.filter-tabs button')[4])">💫 Bangles / Kary</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('cosmetics', document.querySelectorAll('.filter-tabs button')[5])">💄 Cosmetics</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('watches', document.querySelectorAll('.filter-tabs button')[6])">⌚ Watches</a>
+  <a href="#shop" onclick="closeMenu(); filterCat('hair', document.querySelectorAll('.filter-tabs button')[7])">🎀 Hair Accessories</a>
+  <a href="#" onclick="closeMenu(); openAccount()">👤 My Account / Register</a>
+  <a href="https://wa.me/923308153785">💬 Chat on WhatsApp</a>
+  <a href="#" onclick="closeMenu(); openCart()">🛍️ My Cart</a>
+  <p style="font-size:12px; color:#888; margin-top:20px;">FREE Delivery on Rs. 2750+<br>Karachi: COD | Others: Advance</p>
+</div>
+
+<div id="accountOverlay" onclick="closeAccount()"></div>
+<div id="accountModal">
+  <span class="close-acc" onclick="closeAccount()">✖</span>
+  <div id="accLoginRegister">
+    <h2>Welcome to EN Collection</h2>
+    <p class="sub">Login or create your free account to shop faster</p>
+    <div class="acc-tabs">
+      <button id="tabLogin" class="active" onclick="showLogin()">LOGIN</button>
+      <button id="tabRegister" onclick="showRegister()">REGISTER</button>
+    </div>
+    <div class="acc-form" id="loginForm">
+      <label>WhatsApp Number *</label><input type="tel" id="loginPhone" placeholder="0300-1234567">
+      <label>Password *</label><input type="password" id="loginPass" placeholder="Your password">
+      <button class="acc-btn" onclick="loginUser()">LOGIN →</button>
+      <p style="text-align:center; font-size:13px; color:#888;">New here? <a href="#" onclick="showRegister(); return false;" style="color:#c9a227; font-weight:600;">Create an account</a></p>
+    </div>
+    <div class="acc-form" id="registerForm" style="display:none;">
+      <label>Full Name *</label><input type="text" id="regName" placeholder="e.g. Ayesha Khan">
+      <label>WhatsApp Number *</label><input type="tel" id="regPhone" placeholder="0300-1234567">
+      <label>Email (Optional)</label><input type="email" id="regEmail" placeholder="you@example.com">
+      <label>City *</label>
+      <select id="regCity">
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+        <option value="Rawalpindi">Rawalpindi</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Multan">Multan</option>
+        <option value="Faisalabad">Faisalabad</option>
+        <option value="Peshawar">Peshawar</option>
+        <option value="Quetta">Quetta</option>
+        <option value="Other">Other City</option>
+      </select>
+      <label>Create Password *</label><input type="password" id="regPass" placeholder="Min 4 characters">
+      <button class="acc-btn acc-btn-gold" onclick="registerUser()">CREATE MY ACCOUNT ✨</button>
+      <p style="text-align:center; font-size:12px; color:#888;">By creating an account you agree to our terms. Your details stay private.</p>
+    </div>
+  </div>
+  <div id="accProfile" style="display:none;">
+    <h2>My Account</h2>
+    <p class="sub">Welcome back!</p>
+    <div class="profile-box">
+      <div class="avatar">👤</div>
+      <b id="profileName">-</b>
+      <span id="profilePhone">-</span>
+      <span id="profileEmail">-</span>
+      <span id="profileCity">-</span>
+      <span style="color:#1a7a2e; font-weight:600; margin-top:8px;">✓ Verified Member</span>
+    </div>
+    <button class="acc-btn" onclick="closeAccount(); openCart()">🛍️ VIEW MY CART</button>
+    <button style="background:#fff !important; color:#b91c1c !important; border:1px solid #f0d0d0 !important;" onclick="logoutUser()">LOGOUT</button>
+  </div>
+</div>
+
+<div class="hero">
+  <p style="letter-spacing:4px; font-size:12px; color:#d4af37;">✦ NEW COLLECTION 2026 ✦</p>
+  <h2>Beauty That <span>Shines Bright</span></h2>
+  <p>✨ Jewellery, Watches, Hair Accessories & Cosmetics - Premium 1 Carat Gold Plated Jewellery + 100% Original Makeup, Jo Aapki Khoobsurati Ko De Ek Royal Touch! ✨</p>
+  <a href="#shop" class="hero-btn">SHOP NOW →</a>
+  <a href="https://wa.me/923308153785" class="hero-btn2">💬 WhatsApp Us</a>
+  <div class="hero-badges"><div>✓ FREE Delivery on Rs. 2750+</div><div>✓ Karachi: Cash on Delivery</div><div>✓ Other Cities: Advance Payment</div><div>✓ 100% Original Products</div></div>
+</div>
+
+<div class="section-heading" id="shop">
+  <span>✦ Our Collection ✦</span>
+  <h2>Shop Jewellery, Watches & Cosmetics</h2>
+  <p>💎 Each Piece Is Handcrafted - ⌚ Premium Watches - 🎀 Cute Hair Accessories - 💄 Makeup That Loves Your Skin 💎</p>
+  <div class="divider"></div>
+</div>
+
+<div class="filter-tabs">
+  <button class="active" onclick="filterCat('all', this)">All</button>
+  <button onclick="filterCat('earrings', this)">Earrings</button>
+  <button onclick="filterCat('ring', this)">Rings</button>
+  <button onclick="filterCat('necklace', this)">Necklace Sets</button>
+  <button onclick="filterCat('bangle', this)">Bangles / Kary</button>
+  <button onclick="filterCat('cosmetics', this)">💄 Cosmetics</button>
+  <button onclick="filterCat('watches', this)">⌚ Watches</button>
+  <button onclick="filterCat('hair', this)">🎀 Hair Accessories</button>
+</div>
+
+<div class="categories">
+
+    <div class="box" data-name="earrings studs card" data-cat="earrings">
+      <div class="img-wrap">
+        <img id="p1-main" class="main-img" src="1.jpeg" onclick="openFull(this.src)">
+        <div class="badge">BEST SELLER</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="2.jpeg" class="active" onclick="changePic('p1-main', this.src, this)">
+          <img src="3.jpeg" onclick="changePic('p1-main', this.src, this)">
+          <img src="4.jpeg" onclick="changePic('p1-main', this.src, this)">
+          <img src="5.jpeg" onclick="changePic('p1-main', this.src, this)">
+        </div>
+        <h4>Earrings Studs Card</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(128 reviews)</span></div>
+        <p>Beautiful Golden Design • 1 Carat Gold Plated</p>
+        <div class="price-row"><span class="price">Rs. 500</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Earrings Studs Card', 500, 'p1-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Earrings Studs Card - Rs.500', 'p1-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="golden kary bangle" data-cat="bangle">
+      <div class="img-wrap">
+        <img id="p2-main" class="main-img" src="bangle1 (1).jpeg" onclick="openFull(this.src)">
+        <div class="badge red">NEW</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs"><img src="bangle2 (2).jpeg" class="active" onclick="changePic('p2-main', this.src, this)"></div>
+        <h4>Golden Kary</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(96 reviews)</span></div>
+        <p>1 Carat Gold Plated 6 PC Kary</p>
+        <div class="price-row"><span class="price">Rs. 650</span></div>
+        <div class="sizes"><span>Size:</span><br>
+          <div class="size-btn" onclick="selectSize(this)">2.4</div>
+          <div class="size-btn selected" onclick="selectSize(this)">2.6</div>
+          <div class="size-btn" onclick="selectSize(this)">2.8</div>
+        </div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Golden Kary', 650, 'p2-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Golden Kary - Rs.650', 'p2-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="zarcoon stone ring couple" data-cat="ring">
+      <div class="img-wrap">
+        <img id="p3-main" class="main-img" src="r1.jpeg" onclick="openFull(this.src)">
+        <div class="badge black">PREMIUM</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="r2.jpeg" class="active" onclick="changePic('p3-main', this.src, this)">
+          <img src="r3.jpeg" onclick="changePic('p3-main', this.src, this)">
+        </div>
+        <h4>Zarcoon Stone Ring</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(210 reviews)</span></div>
+        <p>Adjustable Couple Ring • Shiny Zarcoon</p>
+        <div class="price-row"><span class="price">Rs. 450</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Zarcoon Stone Ring', 450, 'p3-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Zarcoon Stone Ring - Rs.450', 'p3-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="zarcoon studs earrings" data-cat="earrings">
+      <div class="img-wrap">
+        <img id="p4-main" class="main-img" src="z1.jpeg" onclick="openFull(this.src)">
+        <div class="badge">BEST SELLER</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="z1.jpeg" class="active" onclick="changePic('p4-main', this.src, this)">
+          <img src="z2.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z3.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z4.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z5.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z6.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z7.jpeg" onclick="changePic('p4-main', this.src, this)">
+          <img src="z8.jpeg" onclick="changePic('p4-main', this.src, this)">
+        </div>
+        <h4>Zarcoon Studs</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(180 reviews)</span></div>
+        <p>1 Carat Zarcoon Studs</p>
+        <div class="price-row"><span class="price">Rs. 400</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Zarcoon Studs', 400, 'p4-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Zarcoon Studs - Rs.400', 'p4-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="gold plated Hand Cuff" data-cat="bangle">
+      <div class="img-wrap">
+        <img id="p5-main" class="main-img" src="cuff1.jpeg" onclick="openFull(this.src)">
+        <div class="badge black">LUXURY</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="cuff2.jpeg" class="active" onclick="changePic('p5-main', this.src, this)">
+        </div>
+        <h4>Leaf Hand Cuff</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(75 reviews)</span></div>
+        <p>Elegant Gold Leaf Hand Cuff</p>
+        <div class="price-row"><span class="price">Rs. 650</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Leaf Hand Cuff', 650, 'p5-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Leaf Hand Cuff - Rs.650', 'p5-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="Stylish Jhumki" data-cat="earrings">
+      <div class="img-wrap">
+        <img id="p6-main" class="main-img" src="e1.jpeg" onclick="openFull(this.src)">
+        <div class="badge red">NEW</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="e2.jpeg" class="active" onclick="changePic('p6-main', this.src, this)">
+          <img src="e3.jpeg" onclick="changePic('p6-main', this.src, this)">
+          <img src="e4.jpeg" onclick="changePic('p6-main', this.src, this)">
+          <img src="e5.jpeg" onclick="changePic('p6-main', this.src, this)">
+          <img src="e6.jpeg" onclick="changePic('p6-main', this.src, this)">
+          <img src="e7.jpeg" onclick="changePic('p6-main', this.src, this)">
+          <img src="e8.jpeg" onclick="changePic('p6-main', this.src, this)">
+        </div>
+        <h4>Stylish Jhumki</h4>
+        <div class="stars">★★★★☆ <span style="color:#888;">(64 reviews)</span></div>
+        <p>Jhumki</p>
+        <div class="price-row"><span class="price">Rs. 550</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Stylish Jhumki', 550, 'p6-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Stylish Jhumki - Rs.550', 'p6-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="Sheglam Cat Eye Nails" data-cat="cosmetics">
+      <div class="img-wrap">
+        <img id="c1-main" class="main-img" src="nail1.jpeg" onclick="openFull(this.src)">
+        <div class="badge pink">COSMETICS</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="nail2.jpeg" class="active" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail3.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail4.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail5.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail6.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail7.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail8.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail9.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail10.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail11.jpeg" onclick="changePic('c1-main', this.src, this)">
+          <img src="nail12.jpeg" onclick="changePic('c1-main', this.src, this)">
+        </div>
+        <h4>Sheglam Cat Eye Nails</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(142 reviews)</span></div>
+        <p>12pc Nail set</p>
+        <div class="price-row"><span class="price">Rs. 300</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Sheglam Cat Eye Nails', 300, 'c1-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Sheglam Cat Eye Nails - Rs.300', 'c1-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="Gold Plated Zarcoon Locket Set" data-cat="necklace">
+      <div class="img-wrap">
+        <img id="c2-main" class="main-img" src="set1.jpeg" onclick="openFull(this.src)">
+        <div class="badge pink">BEST SELLER</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="set2.jpeg" class="active" onclick="changePic('c2-main', this.src, this)">
+          <img src="set3.jpeg" onclick="changePic('c2-main', this.src, this)">
+          <img src="set4.jpeg" onclick="changePic('c2-main', this.src, this)">
+          <img src="set5.jpeg" onclick="changePic('c2-main', this.src, this)">
+        </div>
+        <h4>Zarcoon Locket Set</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(98 reviews)</span></div>
+        <p>Shiny Zarcoon Set in 5 colors</p>
+        <div class="price-row"><span class="price">Rs. 800</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Zarcoon Locket Set', 800, 'c2-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Zarcoon Locket Set - 800', 'c2-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="4-piece gold-toned stacking ring set" data-cat="ring">
+      <div class="img-wrap">
+        <img id="c3-main" class="main-img" src="ring1.webp" onclick="openFull(this.src)">
+        <div class="badge pink">NEW</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="ring2.jpg" class="active" onclick="changePic('c3-main', this.src, this)">
+        </div>
+        <h4>4-piece gold-toned stacking ring set</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(87 reviews)</span></div>
+        <p>Gold plated Zarcoon</p>
+        <div class="price-row"><span class="price">Rs. 650</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('4-piece gold-toned stacking ring set', 650, 'c3-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('4-piece gold-toned stacking ring set - Rs.650', 'c3-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="Daisy Floral Hair Clutcher" data-cat="hair">
+      <div class="img-wrap">
+        <img id="c4-main" class="main-img" src="l1.jpeg" onclick="openFull(this.src)">
+        <div class="badge pink">PREMIUM</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="l2.jpeg" class="active" onclick="changePic('c4-main', this.src, this)">
+        </div>
+        <h4>Daisy Floral Hair Clutcher</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(115 reviews)</span></div>
+        <p>Matte Daisy Floral Hair Clutcher with Gold Foil Accents (Korean Style)</p>
+        <div class="price-row"><span class="price">Rs. 300</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Daisy Floral Hair Clutcher', 300, 'c4-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Daisy Floral Hair Clutcher - Rs.300', 'c4-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="luxury gold watch ladies" data-cat="watches">
+      <div class="img-wrap">
+        <img id="w1-main" class="main-img" src="g1.jpeg" onclick="openFull(this.src)">
+        <div class="badge black">PREMIUM</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="g2.jpeg" class="active" onclick="changePic('w1-main', this.src, this)">
+          <img src="g3.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g4.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g5.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g6.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g7.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g8.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g9.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g10.jpeg" onclick="changePic('w1-main', this.src, this)">
+          <img src="g11.jpeg" onclick="changePic('w1-main', this.src, this)">
+        </div>
+        <h4>Luxury Gold Watch</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(156 reviews)</span></div>
+        <p>Premium Gold Plated • Ladies Watch • Water Resistant</p>
+        <div class="price-row"><span class="price">Rs. 1,850</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Luxury Gold Watch', 1850, 'w1-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Luxury Gold Watch - Rs.1850', 'w1-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="stylish BVLGARI brand Watch" data-cat="watches">
+      <div class="img-wrap">
+        <img id="w2-main" class="main-img" src="w1.jpeg" onclick="openFull(this.src)">
+        <div class="badge">BEST SELLER</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="w2.jpeg" class="active" onclick="changePic('w2-main', this.src, this)">
+          <img src="w3.jpeg" onclick="changePic('w2-main', this.src, this)">
+          <img src="w4.jpeg" onclick="changePic('w2-main', this.src, this)">
+          <img src="w5.jpeg" onclick="changePic('w2-main', this.src, this)">
+          <img src="w6.jpeg" onclick="changePic('w2-main', this.src, this)">
+          <img src="w7.jpeg" onclick="changePic('w2-main', this.src, this)">
+          <img src="w8.jpeg" onclick="changePic('w2-main', this.src, this)">
+        </div>
+        <h4>Stylish BVLGARI Brand Watch</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(203 reviews)</span></div>
+        <p>Elegant Gold • Elegant Silver • Stylish Dial • Gift Box Included</p>
+        <div class="price-row"><span class="price">Rs. 1,500</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Stylish BVLGARI Brand Watch', 1500, 'w2-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Stylish BVLGARI Brand Watch - Rs.1500', 'w2-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="couple watch set pair" data-cat="watches">
+      <div class="img-wrap">
+        <img id="w3-main" class="main-img" src="couple1.jpeg" onclick="openFull(this.src)">
+        <div class="badge red">NEW</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="couple2.jpeg" class="active" onclick="changePic('w3-main', this.src, this)">
+          <img src="couple3.jpeg" onclick="changePic('w3-main', this.src, this)">
+          <img src="couple4.jpeg" onclick="changePic('w3-main', this.src, this)">
+        </div>
+        <h4>Couple Watch Set (Pair)</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(89 reviews)</span></div>
+        <p>Matching Pair For Couple • 2 Watches • Premium Quality</p>
+        <div class="price-row"><span class="price">Rs. 2,000</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Couple Watch Set', 2000, 'w3-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Couple Watch Set - Rs.2000', 'w3-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" data-name="Star hair clips set hair accessories" data-cat="hair">
+      <div class="img-wrap">
+        <img id="h1-main" class="main-img" src="s1.jpeg" onclick="openFull(this.src)">
+        <div class="badge">BEST SELLER</div><div class="wish" onclick="this.innerText = this.innerText=='🤍' ? '❤️' : '🤍'">🤍</div>
+      </div>
+      <div class="box-content">
+        <div class="thumbs">
+          <img src="s2.jpeg" class="active" onclick="changePic('h1-main', this.src, this)">
+          <img src="s3.jpeg" onclick="changePic('h1-main', this.src, this)">
+          <img src="s4.jpeg" onclick="changePic('h1-main', this.src, this)">
+        </div>
+        <h4>Star Hair Clips Set</h4>
+        <div class="stars">★★★★★ <span style="color:#888;">(178 reviews)</span></div>
+        <p>3 Pcs Star Shape Crystal Clips • Elegant Look</p>
+        <div class="price-row"><span class="price">Rs. 450</span></div>
+        <div class="btn-row">
+          <button class="add-cart" onclick="addToCart('Star Hair Clips Set', 450, 'h1-main')">🛒 ADD TO CART</button>
+          <button class="buy-now" onclick="orderWhatsApp('Star Hair Clips Set - Rs.450', 'h1-main')">BUY NOW</button>
+        </div>
+      </div>
+    </div>
+
+</div>
+
+<div class="trust">
+  <div>🚚<b>FREE Delivery on Rs. 2750+</b><span>Free delivery on orders above Rs. 2750</span></div>
+  <div>💰<b>Karachi: Cash on Delivery</b><span>Check your product first, then pay</span></div>
+  <div>💳<b>Other Cities: Advance Payment</b><span>JazzCash / Easypaisa / Bank Transfer</span></div>
+  <div>💄<b>100% Original Cosmetics</b><span>Original Makeup - No Copy Products</span></div>
+</div>
+
+<div id="cartOverlay" onclick="closeCart()"></div>
+<div id="cartDrawer">
+  <div class="cart-head"><h3>🛒 My Cart</h3><span onclick="closeCart()">✖</span></div>
+  <div class="cart-body">
+    <div id="cartItems"></div>
+    <div id="cartTotal" class="total-box" style="display:none;">Total: Rs. <span id="totalPrice">0</span><br><div class="delivery-msg" id="deliveryMsg"></div></div>
+    <div class="order-form" id="orderForm" style="display:none;">
+      <h3 style="color:#111; text-align:center;">📦 Order Details</h3>
+      <label>Your Name *</label><input type="text" id="custName" placeholder="e.g. Ayesha Khan">
+      <label>WhatsApp Number *</label><input type="tel" id="custPhone" placeholder="0300-1234567">
+      <label>City *</label>
+      <select id="custCity" onchange="checkCity()">
+        <option value="">-- Select Your City --</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Islamabad">Islamabad</option>
+        <option value="Rawalpindi">Rawalpindi</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Multan">Multan</option>
+        <option value="Faisalabad">Faisalabad</option>
+        <option value="Peshawar">Peshawar</option>
+        <option value="Quetta">Quetta</option>
+        <option value="Other">Other City</option>
+      </select>
+      <label>Complete Address *</label><textarea id="custAddress" rows="3" placeholder="Your complete home address..."></textarea>
+      <div class="pay-note" id="payNote">📍 Please select your city first - COD in Karachi, Advance Payment in other cities.</div>
+      <label>Payment Method *</label>
+      <div style="margin:8px 0;">
+        <label style="font-weight:normal;"><input type="radio" name="pay" value="Cash on Delivery (Karachi Only)" id="payCOD" style="width:auto;"> Cash on Delivery <b style="font-size:11px; color:#1a7a2e;">(Karachi Only)</b></label><br>
+        <label style="font-weight:normal;"><input type="radio" name="pay" value="Advance - JazzCash / Easypaisa" style="width:auto;"> Advance - JazzCash / Easypaisa</label><br>
+        <label style="font-weight:normal;"><input type="radio" name="pay" value="Advance - Bank Transfer" style="width:auto;"> Advance - Bank Transfer</label>
+      </div>
+      <button onclick="placeOrder()" style="background:#25D366; color:white;">✅ Confirm Order</button>
+      <button onclick="clearCart()" style="background:#888; color:white;">🗑️ Clear Cart</button>
+    </div>
+    <div id="emptyMsg" class="empty-cart">🛒 Your cart is empty<br><br>Tap <b>Add to Cart</b> on any product</div>
+  </div>
+</div>
+
+<div id="lightbox" onclick="closeFull()"><span onclick="closeFull()">✖</span><img id="full-img" src=""><p>Tap anywhere to close</p></div>
+
+<footer>
+<p>✨ Earrings | Necklaces | Rings | Bangles | ⌚ Watches | 🎀 Hair Accessories | 💄 Cosmetics - Premium Beauty ✨</p>
+<p>WhatsApp: 0330-8153785 | Instagram: @ayesha.jewellery</p>
+<p style="font-size:12px;">FREE Delivery on Rs. 2750+ | Karachi: COD | Other Cities: Advance Payment</p>
+<p style="font-size:12px; color:#777;">© 2026 EN Collection - All Rights Reserved</p>
+</footer>
+
+<script>
+let cart = [];
+function changePic(mainId, newSrc, thumb){ document.getElementById(mainId).src = newSrc.replace('w=400','w=800'); let all = thumb.parentElement.querySelectorAll('img'); all.forEach(i => i.classList.remove('active')); thumb.classList.add('active'); }
+function getCurrentPic(mainId){
+  let el = document.getElementById(mainId);
+  if(!el) return "";
+  let src = el.getAttribute('src') || el.src;
+  if(src.includes('unsplash')) return src;
+  let parts = src.split('/');
+  return parts[parts.length-1];
+}
+function selectSize(btn){ let all = btn.parentElement.querySelectorAll('.size-btn'); all.forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); }
+function orderWhatsApp(product, mainId){
+  var myNumber = "923308153785";
+  var pic = mainId ? getCurrentPic(mainId) : "";
+  var msg = "Hello! I want to order this: " + product + (pic ? "\nSelected Pic: " + pic : "");
+  window.open("https://wa.me/" + myNumber + "?text=" + encodeURIComponent(msg), "_blank");
+}
+function openFull(src){ document.getElementById('full-img').src = src; document.getElementById('lightbox').style.display = 'flex'; }
+function closeFull(){ document.getElementById('lightbox').style.display = 'none'; }
+function toggleSearch(){ let bar = document.getElementById('searchBar'); bar.classList.toggle('show'); if(bar.classList.contains('show')) document.getElementById('searchInput').focus(); }
+function openMenu(){ document.getElementById('sideMenu').style.display = 'block'; document.getElementById('menuOverlay').style.display = 'block'; }
+function closeMenu(){ document.getElementById('sideMenu').style.display = 'none'; document.getElementById('menuOverlay').style.display = 'none'; }
+function getUsers(){ try { return JSON.parse(localStorage.getItem('en_users') || '[]'); } catch(e){ return []; } }
+function saveUsers(u){ localStorage.setItem('en_users', JSON.stringify(u)); }
+function getCurrentUser(){ try { return JSON.parse(localStorage.getItem('en_currentUser') || 'null'); } catch(e){ return null; } }
+function openAccount(){
+  let user = getCurrentUser();
+  document.getElementById('accountOverlay').style.display = 'block';
+  document.getElementById('accountModal').style.display = 'block';
+  if(user){
+    document.getElementById('accLoginRegister').style.display = 'none';
+    document.getElementById('accProfile').style.display = 'block';
+    document.getElementById('profileName').innerText = user.name;
+    document.getElementById('profilePhone').innerText = "📞 " + user.phone;
+    document.getElementById('profileEmail').innerText = user.email ? "✉️ " + user.email : "";
+    document.getElementById('profileCity').innerText = "📍 " + user.city;
+  } else {
+    document.getElementById('accLoginRegister').style.display = 'block';
+    document.getElementById('accProfile').style.display = 'none';
+  }
+}
+function closeAccount(){ document.getElementById('accountOverlay').style.display = 'none'; document.getElementById('accountModal').style.display = 'none'; }
+function showLogin(){ document.getElementById('loginForm').style.display = 'block'; document.getElementById('registerForm').style.display = 'none'; document.getElementById('tabLogin').classList.add('active'); document.getElementById('tabRegister').classList.remove('active'); }
+function showRegister(){ document.getElementById('loginForm').style.display = 'none'; document.getElementById('registerForm').style.display = 'block'; document.getElementById('tabLogin').classList.remove('active'); document.getElementById('tabRegister').classList.add('active'); }
+function registerUser(){
+  let name = document.getElementById('regName').value.trim();
+  let phone = document.getElementById('regPhone').value.trim();
+  let email = document.getElementById('regEmail').value.trim();
+  let city = document.getElementById('regCity').value;
+  let pass = document.getElementById('regPass').value;
+  if(!name){ alert("Please enter your full name!"); return; }
+  if(!phone){ alert("Please enter your WhatsApp number!"); return; }
+  if(!pass || pass.length < 4){ alert("Please create a password of at least 4 characters!"); return; }
+  let users = getUsers();
+  if(users.find(u => u.phone === phone)){ alert("This number is already registered! Please Login."); showLogin(); return; }
+  let newUser = { name: name, phone: phone, email: email, city: city, pass: pass };
+  users.push(newUser); saveUsers(users);
+  localStorage.setItem('en_currentUser', JSON.stringify(newUser));
+  updateHeaderUser(); fillOrderForm();
+  alert("Welcome " + name + "! 🎉 Your account has been created!");
+  closeAccount();
+}
+function loginUser(){
+  let phone = document.getElementById('loginPhone').value.trim();
+  let pass = document.getElementById('loginPass').value;
+  if(!phone || !pass){ alert("Please enter your number and password!"); return; }
+  let users = getUsers();
+  let found = users.find(u => u.phone === phone && u.pass === pass);
+  if(!found){ alert("Wrong number or password! If you are new, please Register first."); return; }
+  localStorage.setItem('en_currentUser', JSON.stringify(found));
+  updateHeaderUser(); fillOrderForm();
+  alert("Welcome back " + found.name + "! ✅ Logged in successfully.");
+  closeAccount();
+}
+function logoutUser(){ localStorage.removeItem('en_currentUser'); document.getElementById('headerUserName').innerText = "Account"; alert("You have been logged out."); closeAccount(); }
+function updateHeaderUser(){ let user = getCurrentUser(); if(user) document.getElementById('headerUserName').innerText = user.name.split(' ')[0]; }
+function fillOrderForm(){ let user = getCurrentUser(); if(!user) return; let n = document.getElementById('custName'); if(n && !n.value) n.value = user.name; let p = document.getElementById('custPhone'); if(p && !p.value) p.value = user.phone; let c = document.getElementById('custCity'); if(c && !c.value) { c.value = user.city; checkCity(); } }
+window.addEventListener('load', function(){ updateHeaderUser(); });
+function searchProduct(){ let val = document.getElementById('searchInput').value.toLowerCase(); document.querySelectorAll('.box').forEach(box => { let name = (box.getAttribute('data-name')||"").toLowerCase(); let title = box.querySelector('h4').innerText.toLowerCase(); box.style.display = (name.includes(val) || title.includes(val)) ? 'block' : 'none'; }); }
+function filterCat(cat, btn){ document.querySelectorAll('.filter-tabs button').forEach(b => b.classList.remove('active')); if(btn) btn.classList.add('active'); document.getElementById('searchInput').value = ""; document.querySelectorAll('.box').forEach(box => { let c = box.getAttribute('data-cat'); box.style.display = (cat==='all' || c===cat) ? 'block' : 'none'; }); }
+function addToCart(name, price, mainId){
+  let img = getCurrentPic(mainId);
+  let key = name + "||" + img;
+  let found = cart.find(i => i.key===key);
+  if(found) found.qty++;
+  else cart.push({name:name, price:price, img:img, qty:1, key:key, pic:img});
+  updateCart();
+  alert(name + " (" + img + ") added to cart! 🛒");
+  openCart();
+}
+function updateCart(){
+  let totalQty=0, totalPrice=0;
+  cart.forEach(i => { totalQty+=i.qty; totalPrice+=i.price*i.qty; });
+  document.getElementById('cartCount').innerText = totalQty;
+  document.getElementById('totalPrice').innerText = totalPrice;
+  let dMsg = document.getElementById('deliveryMsg');
+  if(totalPrice >= 2750){ dMsg.innerHTML = "🎉 FREE Delivery! Your order is above Rs. 2750."; dMsg.style.color = "#1a7a2e"; }
+  else { let need = 2750 - totalPrice; dMsg.innerHTML = "🚚 Add Rs. " + need + " more for FREE Delivery (Rs. 2750+)"; dMsg.style.color = "#b45309"; }
+  if(cart.length===0){ document.getElementById('emptyMsg').style.display='block'; document.getElementById('cartTotal').style.display='none'; document.getElementById('orderForm').style.display='none'; document.getElementById('cartItems').innerHTML=""; return; }
+  document.getElementById('emptyMsg').style.display='none'; document.getElementById('cartTotal').style.display='block'; document.getElementById('orderForm').style.display='block';
+  let html=""; cart.forEach((item, idx) => { html += `<div class="cart-item"><img src="${item.img}"><div class="cart-item-info"><b>${item.name}</b><small>Selected Pic: ${item.pic}</small><p>Rs. ${item.price} x ${item.qty} = Rs. ${item.price*item.qty}</p><button class="qty-btn" onclick="changeQty(${idx},-1)">-</button> ${item.qty} <button class="qty-btn" onclick="changeQty(${idx},1)">+</button></div><button class="remove-btn" onclick="removeItem(${idx})">✖</button></div>`; }); document.getElementById('cartItems').innerHTML = html;
+}
+function changeQty(i, ch){ cart[i].qty+=ch; if(cart[i].qty<=0) cart.splice(i,1); updateCart(); }
+function removeItem(i){ cart.splice(i,1); updateCart(); }
+function clearCart(){ cart=[]; updateCart(); }
+function openCart(){ fillOrderForm(); document.getElementById('cartDrawer').style.display='block'; document.getElementById('cartOverlay').style.display='block'; }
+function closeCart(){ document.getElementById('cartDrawer').style.display='none'; document.getElementById('cartOverlay').style.display='none'; }
+function checkCity(){
+  let city = document.getElementById('custCity').value;
+  let note = document.getElementById('payNote');
+  let cod = document.getElementById('payCOD');
+  if(city === "Karachi"){ note.innerHTML = "✅ You are from Karachi - <b>Cash on Delivery</b> is available!"; note.style.background = "#e8ffe8"; cod.disabled = false; }
+  else if(city !== ""){ note.innerHTML = "⚠️ You are from " + city + " - <b>Advance Payment</b> is required (JazzCash / Easypaisa / Bank). COD is only for Karachi."; note.style.background = "#fff0f0"; cod.disabled = true; cod.checked = false; }
+  else { note.innerHTML = "📍 Please select your city first - COD in Karachi, Advance Payment in other cities."; note.style.background = "#fff8e0"; }
+}
+function placeOrder(){
+  let name=document.getElementById('custName').value.trim();
+  let phone=document.getElementById('custPhone').value.trim();
+  let city=document.getElementById('custCity').value;
+  let address=document.getElementById('custAddress').value.trim();
+  let payEl=document.querySelector('input[name="pay"]:checked');
+  if(!name){ alert("Please enter your name!"); return; }
+  if(!phone){ alert("Please enter your WhatsApp number!"); return; }
+  if(!city){ alert("Please select your city!"); return; }
+  if(!address){ alert("Please enter your complete address!"); return; }
+  if(!payEl){ alert("Please select a Payment Method!"); return; }
+  let pay=payEl.value;
+  if(pay.includes("Cash on Delivery") && city !== "Karachi"){ alert("Cash on Delivery is only for Karachi!\nYou are from " + city + ", please select Advance Payment."); return; }
+  if(cart.length===0){ alert("Your cart is empty!"); return; }
+  let total=0, itemsText=""; cart.forEach((item,i) => { let sub=item.price*item.qty; total+=sub; itemsText+=`${i+1}. ${item.name} - Rs.${item.price} x ${item.qty} = Rs.${sub} (Pic: ${item.pic})\n`; });
+  let deliveryText = total >= 2750 ? "FREE Delivery (Rs. 2750+ Order)" : "Delivery Charges Apply (Order below Rs. 2750)";
+  let user = getCurrentUser();
+  let accText = user ? "Registered Account: Yes (" + user.name + ")" : "Registered Account: No (Guest Order)";
+  let msg=`🛍️ *NEW ORDER - EN Collection* \n\n👤 *Name:* ${name}\n📞 *Customer Number:* ${phone}\n🏙️ *City:* ${city}\n🏠 *Address:* ${address}\n💳 *Payment:* ${pay}\n🚚 *Delivery:* ${deliveryText}\n👤 *${accText}*\n\n📦 *Order Items:*\n${itemsText}\n💰 *Total: Rs.${total}*`;
+  window.open("https://wa.me/923308153785?text=" + encodeURIComponent(msg), "_blank");
+  alert("Thank you " + name + "! Your order has been sent on WhatsApp! ✅");
+}
+</script>
+</body>
+</html>
